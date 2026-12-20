@@ -1,0 +1,35 @@
+.user-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 20px 20px 0;
+}
+
+.user-tabs a {
+  padding: 10px;
+  border-bottom: 2px solid transparent;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.user-tabs a:hover,
+.user-tabs a.active {
+  color: var(--primary);
+}
+
+.user-tabs a.active {
+  border-bottom-color: var(--primary);
+}
+
+.count {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background-color: #e4e8ee;
+  font-size: 12px;
+}
+
+.user-tabs a.active .count {
+  background-color: #dbeafe;
+}

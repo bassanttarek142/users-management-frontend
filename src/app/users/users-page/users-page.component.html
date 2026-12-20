@@ -1,0 +1,18 @@
+<app-page-header [title]="'Users (' + usersService.users().length + ')'">
+  <label class="btn btn-outline" title="CSV with columns: firstName, lastName, email, mobileNumber, gender, role">
+    <i class="fa-solid fa-file-import"></i> Import
+    <input #fileInput type="file" accept=".csv,text/csv" class="visually-hidden" (change)="importUsers(fileInput)" />
+  </label>
+  <a class="btn btn-primary" routerLink="/users/create"><i class="fa-solid fa-plus"></i> Create User</a>
+</app-page-header>
+
+<nav class="user-tabs" aria-label="User status">
+  <a routerLink="active" routerLinkActive="active" ariaCurrentWhenActive="page">
+    Active <span class="count">{{ usersService.activeUsers().length }}</span>
+  </a>
+  <a routerLink="deactivated" routerLinkActive="active" ariaCurrentWhenActive="page">
+    Deactivated <span class="count">{{ usersService.deactivatedUsers().length }}</span>
+  </a>
+</nav>
+
+<router-outlet />

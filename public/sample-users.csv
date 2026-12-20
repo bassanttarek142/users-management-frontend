@@ -1,0 +1,4 @@
+firstName,lastName,email,mobileNumber,gender,role
+Ola,Samy,ola.samy@example.com,01000000101,female,Examinee
+Adam,Nour,adam.nour@example.com,,male,Reviewer|Item creator
+Reem,Fawzy,reem.fawzy@example.com,01000000103,female,Exam creator

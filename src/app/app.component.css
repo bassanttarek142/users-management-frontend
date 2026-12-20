@@ -1,4 +1,6 @@
 .main-content {
-  margin-top: 70px; /* Adjust based on your site-header height */
-  padding: 20px;
+  min-height: 100vh;
+  padding-top: var(--site-header-height);
+  margin-left: var(--sidebar-width);
+  background-color: var(--page-bg);
 }

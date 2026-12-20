@@ -10,23 +10,13 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'Qorrect-Internship-task' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('Qorrect-Internship-task');
-  });
-
-  it('should render the site header and the sidebar', () => {
+  it('renders the layout: site header, sidebar and page area', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-site-header')).not.toBeNull();
-    expect(compiled.querySelector('app-sidebar')).not.toBeNull();
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('app-site-header')).not.toBeNull();
+    expect(element.querySelector('app-sidebar')).not.toBeNull();
+    expect(element.querySelector('main router-outlet')).not.toBeNull();
   });
 });

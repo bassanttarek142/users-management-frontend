@@ -1,0 +1,120 @@
+<app-user-filters
+  [filters]="filters()"
+  [shownCount]="visibleUsers().length"
+  [totalCount]="tabUsers().length"
+  (filtersChange)="onFiltersChange($event)"
+/>
+
+<div class="list-container">
+  @if (selectedUsers().length > 0) {
+    <div class="bulk-bar" role="region" aria-label="Bulk actions">
+      <span>{{ selectedUsers().length }} selected</span>
+      @if (statusState() === 'active') {
+        <button type="button" class="btn btn-danger" (click)="setSelectedActive(false)">
+          <i class="fa-solid fa-user-slash"></i> Deactivate selected
+        </button>
+      } @else {
+        <button type="button" class="btn btn-primary" (click)="setSelectedActive(true)">
+          <i class="fa-solid fa-user-check"></i> Activate selected
+        </button>
+      }
+      <button type="button" class="link-button" (click)="clearSelection()">Clear selection</button>
+    </div>
+  }
+
+  <div class="table-scroll">
+    <div
+      class="user-table"
+      role="table"
+      [attr.aria-label]="statusState() === 'active' ? 'Active users' : 'Deactivated users'"
+    >
+      <div class="user-row header-row" role="row">
+        <div class="checkbox" role="columnheader">
+          <input
+            type="checkbox"
+            aria-label="Select all users"
+            [checked]="allSelected()"
+            [indeterminate]="someSelected()"
+            [disabled]="visibleUsers().length === 0"
+            (change)="toggleAll($any($event.target).checked)"
+          />
+        </div>
+        <div role="columnheader"><span class="visually-hidden">Picture</span></div>
+        <div role="columnheader">Full name</div>
+        <div role="columnheader">Email</div>
+        <div role="columnheader">Mobile Number</div>
+        <div role="columnheader">Gender</div>
+        <div role="columnheader">Role</div>
+        <div role="columnheader">Last Login</div>
+        <div role="columnheader">Verified</div>
+        <div role="columnheader"><span class="visually-hidden">Actions</span></div>
+      </div>
+
+      @for (user of visibleUsers(); track user.id) {
+        <div class="user-row user-item" role="row" [class.selected]="isSelected(user.id)">
+          <div class="checkbox" role="cell">
+            <input
+              type="checkbox"
+              [attr.aria-label]="'Select ' + user.fullName"
+              [checked]="isSelected(user.id)"
+              (change)="toggleOne(user.id, $any($event.target).checked)"
+            />
+          </div>
+          <div role="cell"><app-avatar [name]="user.fullName" [seed]="user.id" [photoUrl]="user.photoUrl" /></div>
+          <div role="cell" class="cell-text">
+            <a class="name-link" [routerLink]="['/users', user.id]">{{ user.fullName }}</a>
+          </div>
+          <div role="cell" class="cell-text" [title]="user.email">{{ user.email }}</div>
+          <div role="cell">{{ user.mobileNumber || '-' }}</div>
+          <div role="cell">{{ genderLabel(user.gender) }}</div>
+          <div role="cell" [title]="rolesTitle(user)">{{ rolesSummary(user) }}</div>
+          <div role="cell">{{ user.lastLogin ? (user.lastLogin | date: 'd MMM y') : '-' }}</div>
+          <div role="cell">
+            @if (user.isVerified) {
+              <i class="fa-solid fa-circle-check verified" title="Verified"></i>
+              <span class="visually-hidden">Verified</span>
+            } @else {
+              <span title="Not verified yet">-</span>
+            }
+          </div>
+          <div role="cell" class="menu">
+            <button
+              type="button"
+              class="menu-button"
+              aria-haspopup="menu"
+              [attr.aria-label]="'Actions for ' + user.fullName"
+              [attr.aria-expanded]="openMenuId() === user.id"
+              (click)="toggleMenu(user.id, $event)"
+            >
+              <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+            @if (openMenuId() === user.id) {
+              <div class="menu-content" role="menu">
+                <a role="menuitem" [routerLink]="['/users', user.id]">View Details</a>
+                <a role="menuitem" [routerLink]="['/users', user.id, 'edit']">Edit</a>
+                <button
+                  type="button"
+                  role="menuitem"
+                  [class.danger]="user.isActive"
+                  (click)="$event.stopPropagation(); setActive(user, !user.isActive)"
+                >
+                  {{ user.isActive ? 'Deactivate' : 'Activate' }}
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <i class="fa-solid fa-users-slash" aria-hidden="true"></i>
+          @if (hasFilters()) {
+            <p>No users match these filters.</p>
+            <button type="button" class="btn btn-outline" (click)="clearFilters()">Clear filters</button>
+          } @else {
+            <p>There are no {{ statusState() === 'active' ? 'active' : 'deactivated' }} users.</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
