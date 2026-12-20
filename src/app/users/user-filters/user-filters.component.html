@@ -1,0 +1,44 @@
+<section class="filter-container" aria-label="Filters">
+  <div class="filter-info">
+    <div class="filters-title">Filters</div>
+    <div class="showing" aria-live="polite">Showing {{ shownCount }} of {{ totalCount }}</div>
+  </div>
+
+  <div class="filter-items">
+    <div class="search">
+      <label for="user-search" class="visually-hidden">Search by full name or email</label>
+      <input
+        id="user-search"
+        type="search"
+        placeholder="Search name or email"
+        [ngModel]="filters.search"
+        (ngModelChange)="update('search', $event)"
+      />
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </div>
+
+    <label class="visually-hidden" for="gender-filter">Gender</label>
+    <select id="gender-filter" [ngModel]="filters.gender" (ngModelChange)="update('gender', $event)">
+      <option value="">All Genders</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label class="visually-hidden" for="role-filter">Role</label>
+    <select id="role-filter" [ngModel]="filters.role" (ngModelChange)="update('role', $event)">
+      <option value="">All Roles</option>
+      @for (role of roleOptions; track role.value) {
+        <option [value]="role.value">{{ role.label }}</option>
+      }
+    </select>
+
+    <label class="visually-hidden" for="verification-filter">Verification</label>
+    <select id="verification-filter" [ngModel]="filters.verification" (ngModelChange)="update('verification', $event)">
+      <option value="">All Statuses</option>
+      <option value="verified">Verified</option>
+      <option value="not-verified">Not yet</option>
+    </select>
+
+    <button type="button" class="clear-button" [disabled]="!canClear" (click)="clear()">Clear</button>
+  </div>
+</section>

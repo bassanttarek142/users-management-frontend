@@ -1,0 +1,14 @@
+<app-page-header [title]="'Users (' + usersService.users().length + ')'">
+  <a class="btn btn-primary" routerLink="/users/create"><i class="fa-solid fa-plus"></i> Create User</a>
+</app-page-header>
+
+<nav class="user-tabs" aria-label="User status">
+  <a routerLink="active" routerLinkActive="active" ariaCurrentWhenActive="page">
+    Active <span class="count">{{ usersService.activeUsers().length }}</span>
+  </a>
+  <a routerLink="deactivated" routerLinkActive="active" ariaCurrentWhenActive="page">
+    Deactivated <span class="count">{{ usersService.deactivatedUsers().length }}</span>
+  </a>
+</nav>
+
+<router-outlet />
