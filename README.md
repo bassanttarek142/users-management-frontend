@@ -16,7 +16,7 @@ A users management dashboard for an online exam platform. Admins can list, searc
 I built this during my **full-stack internship at Qorrect**, an exam management platform. The task was to rebuild the platform's _Users_ module:
 
 - **Frontend** (this repository): Angular 18
-- **Backend**: an ASP.NET Core Web API in C#, see [Qorrect-Backend-Task](https://github.com/bassanttarek142/Qorrect-Backend-Task)
+- **Backend**: an ASP.NET Core Web API (.NET 10, EF Core, SQL Server), see [users-management-backend](https://github.com/bassanttarek142/users-management-backend)
 
 The frontend currently uses demo data that has the same shape as the API's users, so it runs without a server.
 
@@ -114,8 +114,7 @@ The project has 54 unit tests covering the service, the utilities and every comp
 
 ## Roadmap
 
-- Connect to the [backend API](https://github.com/bassanttarek142/Qorrect-Backend-Task) instead of the demo data
-- Server-side pagination and sorting for large user lists
+- Connect to the [backend API](https://github.com/bassanttarek142/users-management-backend) instead of the demo data, and use its server-side paging for large user lists
 - Arabic translation with right-to-left layout (the language menu is a placeholder for now)
 
 ## Author
