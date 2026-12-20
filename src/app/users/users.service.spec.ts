@@ -62,4 +62,14 @@ describe('UsersService', () => {
     expect(service.emailExists(user.email, user.id)).toBeFalse();
     expect(service.emailExists('nobody@example.com')).toBeFalse();
   });
+
+  it('skips duplicate emails when creating many users', () => {
+    const existing = service.users()[0].email;
+    const added = service.createMany([
+      { ...emptyDraft(), firstName: 'A', lastName: 'B', email: existing, roles: ['Student'] },
+      { ...emptyDraft(), firstName: 'C', lastName: 'D', email: 'c.d@example.com', roles: ['Student'] },
+    ]);
+
+    expect(added).toBe(1);
+  });
 });

@@ -1,4 +1,4 @@
-import { Gender, Role, User, UserDraft } from './user.model';
+import { Gender, ROLE_OPTIONS, Role, User, UserDraft } from './user.model';
 
 export interface UserFilters {
   search: string;
@@ -34,6 +34,93 @@ export function filterUsers(users: readonly User[], filters: UserFilters): User[
 
     return matchesSearch && matchesGender && matchesRole && matchesVerification;
   });
+}
+
+export interface CsvImportResult {
+  users: UserDraft[];
+  errors: string[];
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Reads users from CSV text. The first line must be a header with at least
+ * `firstName,lastName,email`. Optional columns: `mobileNumber`, `gender` (male/female)
+ * and `role` (a role key or label, e.g. `Student` or `Examinee`; several roles separated by `|`).
+ */
+export function parseUsersCsv(text: string): CsvImportResult {
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+  const result: CsvImportResult = { users: [], errors: [] };
+
+  if (lines.length === 0) {
+    result.errors.push('The file is empty.');
+    return result;
+  }
+
+  const header = lines[0].split(',').map((cell) => cell.trim().toLowerCase());
+  const column = (name: string) => header.indexOf(name.toLowerCase());
+  const missing = ['firstName', 'lastName', 'email'].filter((name) => column(name) === -1);
+  if (missing.length > 0) {
+    result.errors.push(`Missing column(s): ${missing.join(', ')}.`);
+    return result;
+  }
+
+  lines.slice(1).forEach((line, index) => {
+    const rowNumber = index + 2;
+    const cells = line.split(',').map((cell) => cell.trim());
+    const cell = (name: string) => (column(name) === -1 ? '' : (cells[column(name)] ?? ''));
+
+    const firstName = cell('firstName');
+    const lastName = cell('lastName');
+    const email = cell('email');
+    if (!firstName || !lastName) {
+      result.errors.push(`Row ${rowNumber}: first and last name are required.`);
+      return;
+    }
+    if (!EMAIL_PATTERN.test(email)) {
+      result.errors.push(`Row ${rowNumber}: "${email}" is not a valid email.`);
+      return;
+    }
+
+    const roles = parseRoles(cell('role'));
+    if (roles === null) {
+      result.errors.push(`Row ${rowNumber}: unknown role "${cell('role')}".`);
+      return;
+    }
+
+    const gender = cell('gender').toLowerCase();
+    result.users.push({
+      ...emptyDraft(),
+      firstName,
+      lastName,
+      email,
+      mobileNumber: cell('mobileNumber') || null,
+      gender: gender === 'male' ? Gender.Male : gender === 'female' ? Gender.Female : null,
+      roles,
+    });
+  });
+
+  return result;
+}
+
+/** Returns the roles in a CSV cell, `['Student']` for an empty cell, or null if a role is unknown. */
+function parseRoles(value: string): Role[] | null {
+  if (!value) {
+    return ['Student'];
+  }
+  const roles: Role[] = [];
+  for (const part of value.split('|')) {
+    const name = part.trim().toLowerCase();
+    const option = ROLE_OPTIONS.find((o) => o.value.toLowerCase() === name || o.label.toLowerCase() === name);
+    if (!option) {
+      return null;
+    }
+    roles.push(option.value);
+  }
+  return roles;
 }
 
 export function emptyDraft(): UserDraft {

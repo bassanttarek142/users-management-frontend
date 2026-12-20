@@ -37,6 +37,18 @@ export class UsersService {
     return user;
   }
 
+  /** Adds the drafts whose email is not taken yet; returns how many were added. */
+  createMany(drafts: UserDraft[]): number {
+    let added = 0;
+    for (const draft of drafts) {
+      if (!this.emailExists(draft.email)) {
+        this.create(draft);
+        added++;
+      }
+    }
+    return added;
+  }
+
   update(id: string, draft: UserDraft): void {
     this.usersState.update((users) =>
       users.map((user) => (user.id === id ? { ...user, ...draft, fullName: fullName(draft) } : user)),
