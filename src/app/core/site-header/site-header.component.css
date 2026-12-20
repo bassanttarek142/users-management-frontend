@@ -1,18 +1,14 @@
-
-.site-header-container {
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: var(--site-header-height);
   padding: 0 20px;
   background-color: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  height: 70px;
 }
 
 .logo-and-menu {
@@ -21,8 +17,20 @@
   gap: 20px;
 }
 
-.logo img {
-  height: 40px;
+.menu-toggle {
+  border: 0;
+  background: none;
+  font-size: 20px;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+  text-decoration: none;
 }
 
 .user-profile-and-language {
@@ -31,42 +39,24 @@
   height: 100%;
 }
 
-.user-profile {
+.user-profile,
+.language-selection {
   display: flex;
   align-items: center;
-  cursor: pointer;
-  font-size: 14px;
-  padding: 0 25px;
+  gap: 10px;
   height: 100%;
-}
-
-.user-profile img {
-  height: 35px;
-  width: 35px;
-  border-radius: 50%;
-  margin-right: 10px;
-}
-
-.user-profile .user-name {
-  margin-right: 5px;
+  padding: 0 25px;
+  font-size: 14px;
   color: #808080;
 }
 
 .language-selection {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-size: 14px;
-  padding: 0 25px;
+  gap: 5px;
   border-left: 1px solid #e0e0e0;
-  height: 100%;
 }
 
-.language-selection span {
-  margin-right: 5px;
-  color: #808080;
-}
-
-.language-selection i {
-  color: #808080;
+@media (max-width: 600px) {
+  .user-name {
+    display: none;
+  }
 }

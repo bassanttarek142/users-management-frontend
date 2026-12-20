@@ -1,18 +1,25 @@
-<div class="site-header-container">
+<header class="site-header">
   <div class="logo-and-menu">
-    <app-menu (menuToggled)="toggleSidebar()"></app-menu>
-    <div class="logo">
-      <img [src]="logopath" alt="Qorrect Logo" />
-    </div>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="layout.sidebarPinned()"
+      (click)="layout.toggleSidebar()"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <a routerLink="/users" class="brand" aria-label="Qorrect home">Qorrect</a>
   </div>
+
   <div class="user-profile-and-language">
     <div class="user-profile">
-      <img [src]="imagepath" alt="User Profile" class="profile-image" />
-      <span class="user-name">Bassant all roles</span>
+      <app-avatar [name]="currentUserName" [size]="35" />
+      <span class="user-name">{{ currentUserName }}</span>
     </div>
     <div class="language-selection">
       <span>EN</span>
-      <i class="fa fa-caret-down"></i>
+      <i class="fa-solid fa-caret-down"></i>
     </div>
   </div>
-</div>
+</header>
