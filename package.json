@@ -1,5 +1,5 @@
 {
-  "name": "qorrect-internship-task",
+  "name": "users-management-frontend",
   "version": "0.0.0",
   "description": "Users management dashboard (frontend) built with Angular 18 during a full-stack internship at Qorrect.",
   "private": true,
@@ -13,7 +13,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadlessCI --code-coverage",
-    "serve:ssr": "node dist/qorrect-internship-task/server/server.mjs",
+    "serve:ssr": "node dist/users-management-frontend/server/server.mjs",
     "format": "prettier --write \"src/**/*.{ts,html,css}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,css}\""
   },
