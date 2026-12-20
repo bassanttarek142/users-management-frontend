@@ -56,3 +56,26 @@ export function emptyDraft(): UserDraft {
     systemCode: null,
   };
 }
+
+/** A random password with lower and upper case letters, digits and symbols, using the browser's secure random generator. */
+export function generatePassword(length = 12): string {
+  const sets = ['abcdefghijkmnopqrstuvwxyz', 'ABCDEFGHJKLMNPQRSTUVWXYZ', '23456789', '!@#$%&*?'];
+  const all = sets.join('');
+  const random = new Uint32Array(length);
+  crypto.getRandomValues(random);
+
+  // One character from each set guarantees every kind is present; the rest come from all sets.
+  const chars = Array.from(random, (value, i) => {
+    const source = i < sets.length ? sets[i] : all;
+    return source[value % source.length];
+  });
+
+  // Shuffle so the guaranteed characters are not always at the start.
+  const order = new Uint32Array(length);
+  crypto.getRandomValues(order);
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = order[i] % (i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join('');
+}

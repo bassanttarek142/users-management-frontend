@@ -1,5 +1,5 @@
 import { Gender, User } from './user.model';
-import { EMPTY_FILTERS, filterUsers, hasActiveFilters } from './user-utils';
+import { EMPTY_FILTERS, filterUsers, generatePassword, hasActiveFilters } from './user-utils';
 import { MOCK_USERS } from './mock-users';
 
 describe('user utils', () => {
@@ -47,5 +47,16 @@ describe('user utils', () => {
   it('knows when any filter is set', () => {
     expect(hasActiveFilters(EMPTY_FILTERS)).toBeFalse();
     expect(hasActiveFilters({ ...EMPTY_FILTERS, role: 'Student' })).toBeTrue();
+  });
+
+  it('generates passwords with every kind of character', () => {
+    for (let i = 0; i < 20; i++) {
+      const password = generatePassword();
+      expect(password.length).toBe(12);
+      expect(password).toMatch(/[a-z]/);
+      expect(password).toMatch(/[A-Z]/);
+      expect(password).toMatch(/[0-9]/);
+      expect(password).toMatch(/[!@#$%&*?]/);
+    }
   });
 });

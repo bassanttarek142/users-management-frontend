@@ -1,0 +1,266 @@
+<app-page-header [title]="isEdit() ? 'Edit User' : 'Create New User'">
+  <button type="submit" form="user-form" class="btn btn-primary">Save</button>
+  <a class="btn btn-secondary" [routerLink]="cancelLink()">Cancel</a>
+</app-page-header>
+
+<form id="user-form" class="form-body" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <section class="form-section">
+    <h2 class="section-title">Basic Information</h2>
+    <div class="section-content row">
+      <div class="col-lg-8 col-12">
+        <div class="row">
+          <div class="col-md-6 col-12 input-box">
+            <label for="first-name">First name</label>
+            <input
+              id="first-name"
+              type="text"
+              formControlName="firstName"
+              placeholder="Enter first name"
+              [attr.aria-invalid]="showError(form.controls.firstName)"
+            />
+            @if (showError(form.controls.firstName)) {
+              <div class="error-message">
+                {{
+                  form.controls.firstName.hasError('maxlength')
+                    ? 'Use 50 characters or fewer'
+                    : 'This field is required'
+                }}
+              </div>
+            }
+          </div>
+          <div class="col-md-6 col-12 input-box">
+            <label for="last-name">Last name</label>
+            <input
+              id="last-name"
+              type="text"
+              formControlName="lastName"
+              placeholder="Enter last name"
+              [attr.aria-invalid]="showError(form.controls.lastName)"
+            />
+            @if (showError(form.controls.lastName)) {
+              <div class="error-message">
+                {{
+                  form.controls.lastName.hasError('maxlength') ? 'Use 50 characters or fewer' : 'This field is required'
+                }}
+              </div>
+            }
+          </div>
+          <div class="col-md-6 col-12 input-box">
+            <label for="email">Email Address</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter email"
+              [attr.aria-invalid]="showError(form.controls.email)"
+            />
+            @if (showError(form.controls.email)) {
+              <div class="error-message">
+                @if (form.controls.email.hasError('required')) {
+                  This field is required
+                } @else if (form.controls.email.hasError('taken')) {
+                  A user with this email already exists
+                } @else {
+                  Enter a valid email address
+                }
+              </div>
+            }
+          </div>
+          <div class="col-md-6 col-12 input-box">
+            <label for="mobile-number">Mobile Number <span class="optional">(Optional)</span></label>
+            <input
+              id="mobile-number"
+              type="tel"
+              formControlName="mobileNumber"
+              placeholder="Enter mobile number"
+              [attr.aria-invalid]="showError(form.controls.mobileNumber)"
+            />
+            @if (showError(form.controls.mobileNumber)) {
+              <div class="error-message">Use 8 to 15 digits, optionally starting with +</div>
+            }
+          </div>
+          <div class="col-md-6 col-12 input-box">
+            <label for="birth-date">Birth Date <span class="optional">(Optional)</span></label>
+            <input id="birth-date" type="date" formControlName="birthDate" />
+          </div>
+          <div class="col-md-6 col-12 input-box">
+            <span class="label" id="gender-label">Gender <span class="optional">(Optional)</span></span>
+            <div class="options" role="radiogroup" aria-labelledby="gender-label">
+              <label><input type="radio" formControlName="gender" [value]="Gender.Male" /> Male</label>
+              <label><input type="radio" formControlName="gender" [value]="Gender.Female" /> Female</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-12 upload-photo-box">
+        <div class="photo-circle">
+          @if (form.controls.photoUrl.value; as photo) {
+            <img [src]="photo" alt="Profile photo preview" />
+          } @else {
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          }
+        </div>
+        <label class="btn btn-outline">
+          Upload Photo
+          <input
+            #photoInput
+            type="file"
+            accept="image/*"
+            class="visually-hidden"
+            (change)="onPhotoSelected(photoInput)"
+          />
+        </label>
+        @if (form.controls.photoUrl.value) {
+          <button type="button" class="link-button" (click)="removePhoto()">Remove photo</button>
+        }
+        @if (photoError(); as error) {
+          <div class="error-message">{{ error }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2 class="section-title">Categories</h2>
+    <div class="section-content row">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="col-md-3 col-sm-6 col-12 input-box">
+          <label [for]="'category' + n">Category {{ n }} <span class="optional">(Optional)</span></label>
+          <input [id]="'category' + n" type="text" [formControlName]="'category' + n" />
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2 class="section-title">System</h2>
+    <div class="section-content row">
+      <div class="col-md-3 col-sm-6 col-12 input-box">
+        <label for="registration-date">Registration Date <span class="optional">(Optional)</span></label>
+        <input id="registration-date" type="date" formControlName="registerDate" />
+      </div>
+      <div class="col-md-3 col-sm-6 col-12 input-box">
+        <label for="subscription-expiry">Subscription Expiration Date <span class="optional">(Optional)</span></label>
+        <input id="subscription-expiry" type="date" formControlName="subscriptionExpiryDate" />
+      </div>
+      <div class="col-md-3 col-sm-6 col-12 input-box">
+        <label for="registration-code">Registration Code <span class="optional">(Optional)</span></label>
+        <input id="registration-code" type="text" formControlName="registerCode" />
+      </div>
+      <div class="col-md-3 col-sm-6 col-12 input-box">
+        <label for="system-code">ID <span class="optional">(Optional)</span></label>
+        <input id="system-code" type="text" formControlName="systemCode" />
+      </div>
+
+      <fieldset class="col-12 input-box">
+        <legend class="label">
+          Role
+          @if (showError(form.controls.roles)) {
+            <span class="error-message inline"
+              ><i class="fa-solid fa-circle-exclamation"></i> At least one role is required</span
+            >
+          }
+        </legend>
+        <div class="options roles" [class.invalid]="showError(form.controls.roles)">
+          @for (role of roleOptions; track role.value) {
+            <label [class.disabled]="isRoleDisabled(role.value)">
+              <input
+                type="checkbox"
+                [checked]="hasRole(role.value)"
+                [disabled]="isRoleDisabled(role.value)"
+                (change)="toggleRole(role.value, $any($event.target).checked)"
+              />
+              {{ role.label }}
+            </label>
+          }
+        </div>
+        @if (examineeSelected) {
+          <div class="info-message">
+            <i class="fa-solid fa-circle-info"></i> Another role can't be selected when the examinee role is checked
+          </div>
+        }
+      </fieldset>
+    </div>
+  </section>
+
+  @if (!isEdit()) {
+    <section class="form-section" formGroupName="security">
+      <h2 class="section-title">Security</h2>
+      <div class="section-content">
+        <div class="info-message">
+          <i class="fa-solid fa-circle-info"></i> Note: the user will receive an email with their password once created.
+        </div>
+        <label class="checkbox-label"
+          ><input type="checkbox" formControlName="autoGenerate" /> System will auto generate the password</label
+        >
+        <label class="checkbox-label"
+          ><input type="checkbox" formControlName="resetOnFirstLogin" /> Reset password on the first login</label
+        >
+
+        <div class="security-row">
+          <div class="input-box">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="Enter password"
+                autocomplete="new-password"
+                [attr.aria-invalid]="showError(security.password)"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'"
+                (click)="showPassword.set(!showPassword())"
+              >
+                <i class="fa-solid" [class.fa-eye]="!showPassword()" [class.fa-eye-slash]="showPassword()"></i>
+              </button>
+            </div>
+            @if (showError(security.password)) {
+              <div class="error-message">
+                {{ security.password.hasError('minlength') ? 'Use at least 8 characters' : 'This field is required' }}
+              </div>
+            }
+          </div>
+          <div class="input-box">
+            <label for="confirm-password">Confirm Password</label>
+            <div class="input-group">
+              <input
+                id="confirm-password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                placeholder="Confirm password"
+                autocomplete="new-password"
+                [attr.aria-invalid]="showError(security.confirmPassword) || form.controls.security.hasError('mismatch')"
+              />
+            </div>
+            @if (form.controls.security.hasError('mismatch')) {
+              <div class="error-message">Passwords do not match</div>
+            } @else if (showError(security.confirmPassword)) {
+              <div class="error-message">This field is required</div>
+            }
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline"
+            [disabled]="!hasPasswordInput || security.autoGenerate.value"
+            (click)="clearPasswords()"
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline"
+            [disabled]="security.autoGenerate.value"
+            (click)="generatePassword()"
+          >
+            Generate Password
+          </button>
+        </div>
+      </div>
+    </section>
+  }
+</form>
