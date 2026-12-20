@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:Qorrect-Internship-task": "node dist/qorrect-internship-task/server/server.mjs"
+    "serve:ssr": "node dist/qorrect-internship-task/server/server.mjs"
   },
   "private": true,
   "dependencies": {

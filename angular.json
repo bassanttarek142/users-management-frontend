@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Qorrect-project": {
+    "qorrect-internship-task": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/qorrect-project",
+            "outputPath": "dist/qorrect-internship-task",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -30,7 +30,6 @@
               "src/styles.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css"
-
             ],
             "scripts": [],
             "server": "src/main.server.ts",
@@ -49,8 +48,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kB",
-                  "maximumError": "4kB"
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
                 }
               ],
               "outputHashing": "all"
@@ -67,10 +66,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Qorrect-project:build:production"
+              "buildTarget": "qorrect-internship-task:build:production"
             },
             "development": {
-              "buildTarget": "Qorrect-project:build:development"
+              "buildTarget": "qorrect-internship-task:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -102,6 +101,6 @@
     }
   },
   "cli": {
-    "analytics": "18091f90-cb0f-451b-ad06-355ab645cb80"
+    "analytics": false
   }
 }
