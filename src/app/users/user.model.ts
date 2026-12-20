@@ -1,4 +1,4 @@
-/** Role keys as the Qorrect API returns them. */
+/** Role keys as the backend API returns them. */
 export type Role =
   'Admin' | 'Manager' | 'Supervisor' | 'SubjectCreator' | 'Writer' | 'Teacher' | 'Reviewer' | 'Student';
 
@@ -36,7 +36,7 @@ export type UserDraft = Omit<User, 'id' | 'fullName' | 'isActive' | 'isVerified'
 
 export type UserStatus = 'active' | 'deactivated';
 
-/** Order and labels match the roles shown in the Qorrect UI. */
+/** Order and labels of the roles as the UI shows them. */
 export const ROLE_OPTIONS: ReadonlyArray<{ value: Role; label: string }> = [
   { value: 'Admin', label: 'System admin' },
   { value: 'Manager', label: 'Exam manager' },

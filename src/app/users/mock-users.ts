@@ -1,7 +1,7 @@
 import { Gender, Role, User } from './user.model';
 
 /**
- * Demo data shaped like the Qorrect users API.
+ * Demo data shaped like the users returned by the backend API.
  * Every name, email and phone number here is made up (emails use the reserved example.com domain).
  */
 type MockUserInput = Pick<User, 'id' | 'firstName' | 'lastName'> & Partial<User>;
