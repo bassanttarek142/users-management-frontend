@@ -1,0 +1,89 @@
+@if (user(); as user) {
+  <app-page-header title="User Details">
+    <a class="btn btn-secondary" [routerLink]="user.isActive ? '/users/active' : '/users/deactivated'">
+      <i class="fa-solid fa-arrow-left"></i> Back
+    </a>
+    <button
+      type="button"
+      class="btn"
+      [class.btn-danger]="user.isActive"
+      [class.btn-outline]="!user.isActive"
+      (click)="toggleActive()"
+    >
+      {{ user.isActive ? 'Deactivate' : 'Activate' }}
+    </button>
+    <a class="btn btn-primary" [routerLink]="['/users', user.id, 'edit']"><i class="fa-solid fa-pen"></i> Edit</a>
+  </app-page-header>
+
+  <div class="details-body">
+    <section class="card profile">
+      <app-avatar [name]="user.fullName" [seed]="user.id" [photoUrl]="user.photoUrl" [size]="96" />
+      <div>
+        <h2>{{ user.fullName }}</h2>
+        <p class="email">{{ user.email }}</p>
+        <div class="badges">
+          <span class="badge" [class.badge-success]="user.isActive" [class.badge-muted]="!user.isActive">
+            {{ user.isActive ? 'Active' : 'Deactivated' }}
+          </span>
+          <span class="badge" [class.badge-success]="user.isVerified" [class.badge-muted]="!user.isVerified">
+            {{ user.isVerified ? 'Verified' : 'Not verified yet' }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Contact & personal</h3>
+      <dl>
+        <dt>Mobile number</dt>
+        <dd>{{ user.mobileNumber || '-' }}</dd>
+        <dt>Gender</dt>
+        <dd>{{ genderLabel(user.gender) }}</dd>
+        <dt>Birth date</dt>
+        <dd>{{ user.birthDate ? (user.birthDate | date: 'd MMM y') : '-' }}</dd>
+        <dt>Last login</dt>
+        <dd>{{ user.lastLogin ? (user.lastLogin | date: 'd MMM y') : 'Never' }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h3>Roles</h3>
+      <div class="chips">
+        @for (role of roleLabels(); track role) {
+          <span class="chip">{{ role }}</span>
+        }
+      </div>
+      <h3>Categories</h3>
+      @if (categories().length) {
+        <div class="chips">
+          @for (category of categories(); track $index) {
+            <span class="chip">{{ category }}</span>
+          }
+        </div>
+      } @else {
+        <p class="muted">No categories</p>
+      }
+    </section>
+
+    <section class="card">
+      <h3>System</h3>
+      <dl>
+        <dt>ID</dt>
+        <dd>{{ user.systemCode || '-' }}</dd>
+        <dt>Registration date</dt>
+        <dd>{{ user.registerDate ? (user.registerDate | date: 'd MMM y') : '-' }}</dd>
+        <dt>Registration code</dt>
+        <dd>{{ user.registerCode || '-' }}</dd>
+        <dt>Subscription expires</dt>
+        <dd>{{ user.subscriptionExpiryDate ? (user.subscriptionExpiryDate | date: 'd MMM y') : '-' }}</dd>
+      </dl>
+    </section>
+  </div>
+} @else {
+  <app-page-header title="User not found">
+    <a class="btn btn-secondary" routerLink="/users"><i class="fa-solid fa-arrow-left"></i> Back to users</a>
+  </app-page-header>
+  <p class="not-found">
+    This user does not exist. It may have been created in an earlier visit: the demo keeps its data in memory only.
+  </p>
+}

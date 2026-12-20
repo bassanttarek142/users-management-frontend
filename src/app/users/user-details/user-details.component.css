@@ -1,0 +1,101 @@
+.details-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid #e3e6ea;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  grid-column: 1 / -1;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+h3:not(:first-child) {
+  margin-top: 20px;
+}
+
+.email {
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+}
+
+.badges,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge,
+.chip {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-success {
+  background-color: #d3f9d8;
+  color: #2b8a3e;
+}
+
+.badge-muted {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.chip {
+  background-color: #e7f1ff;
+  color: #1c5fb8;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 20px;
+  margin: 0;
+  font-size: 14px;
+}
+
+dt {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.muted,
+.not-found {
+  color: var(--text-muted);
+}
+
+.not-found {
+  padding: 30px;
+}
