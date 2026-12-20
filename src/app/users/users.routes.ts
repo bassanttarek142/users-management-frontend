@@ -10,17 +10,22 @@ export const USERS_ROUTES: Routes = [
     component: UsersPageComponent,
     children: [
       // The same list component serves both tabs; `status` arrives as an input from the route data.
-      { path: 'active', component: UserListComponent, data: { status: 'active' }, title: 'Active users | Qorrect' },
+      {
+        path: 'active',
+        component: UserListComponent,
+        data: { status: 'active' },
+        title: 'Active users | Users Management',
+      },
       {
         path: 'deactivated',
         component: UserListComponent,
         data: { status: 'deactivated' },
-        title: 'Deactivated users | Qorrect',
+        title: 'Deactivated users | Users Management',
       },
       { path: '', redirectTo: 'active', pathMatch: 'full' },
     ],
   },
-  { path: 'create', component: UserFormComponent, title: 'Create user | Qorrect' },
-  { path: ':id/edit', component: UserFormComponent, title: 'Edit user | Qorrect' },
-  { path: ':id', component: UserDetailsComponent, title: 'User details | Qorrect' },
+  { path: 'create', component: UserFormComponent, title: 'Create user | Users Management' },
+  { path: ':id/edit', component: UserFormComponent, title: 'Edit user | Users Management' },
+  { path: ':id', component: UserDetailsComponent, title: 'User details | Users Management' },
 ];
