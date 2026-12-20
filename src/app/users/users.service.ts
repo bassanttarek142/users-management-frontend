@@ -5,7 +5,7 @@ import { User, UserDraft } from './user.model';
 /**
  * Keeps the list of users in memory and is the one place that changes it.
  * Components read the signals below, so every view updates as soon as the list changes.
- * In a real app these methods would call the Qorrect API.
+ * Connected to the backend, these methods would call its API instead.
  */
 @Injectable({ providedIn: 'root' })
 export class UsersService {
