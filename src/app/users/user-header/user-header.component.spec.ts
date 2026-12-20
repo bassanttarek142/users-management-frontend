@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideRouter } from '@angular/router';
 import { UserHeaderComponent } from './user-header.component';
 
 describe('UserHeaderComponent', () => {
@@ -8,7 +9,8 @@ describe('UserHeaderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserHeaderComponent]
+      imports: [UserHeaderComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 
